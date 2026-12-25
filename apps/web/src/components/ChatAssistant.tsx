@@ -58,7 +58,7 @@ async function askSorix(messages: Message[], language: Language): Promise<string
   }
   let response: Response;
   try {
-    response = await fetch(`${API_BASE}/api/chat`, {
+    response = await fetch(`${API_BASE}/api/ai/chat`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -71,7 +71,7 @@ async function askSorix(messages: Message[], language: Language): Promise<string
     if (error instanceof DOMException && error.name === "TimeoutError") {
       throw new Error("That response took too long. Please try again.");
     }
-    throw new Error("Could not reach the AI service. Check your connection and try again.");
+    throw new Error("Could not reach the AI service. Check your connection and confirm the backend allows this site's origin in CORS settings.");
   }
   const payload = await response.json().catch(() => null);
   if (!response.ok) {
