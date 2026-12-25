@@ -1,5 +1,11 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+DEPLOYED_FRONTEND_ORIGINS = (
+    "https://appworld151-commits.github.io",
+    "https://web-production-fd0595f2.up.railway.app",
+)
+
+
 class Settings(BaseSettings):
     app_name: str = "App World Sorix API"
     environment: str = "development"
@@ -16,6 +22,7 @@ class Settings(BaseSettings):
 
     @property
     def allowed_origins(self) -> list[str]:
-        return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
+        configured = [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
+        return list(dict.fromkeys([*configured, *DEPLOYED_FRONTEND_ORIGINS]))
 
 settings = Settings()
