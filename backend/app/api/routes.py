@@ -53,7 +53,6 @@ async def generate_website(request: GenerateRequest):
             config=types.GenerateContentConfig(
                 response_mime_type="application/json",
                 response_schema=GeneratedWebsite,
-                temperature=0.7,
             ),
         )
         if not response.text:
