@@ -2,7 +2,7 @@
 
 ## Delivered in this phase
 - FastAPI `POST /api/ai/generate` endpoint accepts a website brief and requested content language.
-- Gemini is called server-side using `GEMINI_API_KEY` and `GEMINI_MODEL` (defaults to `gemini-2.5-flash`).
+- Gemini is called server-side using `GEMINI_API_KEY` and `GEMINI_MODEL` (defaults to `gemini-3.5-flash-lite`).
 - Model output is validated into a small structured website document: title, description, and supported section types.
 - Dashboard AI Website screen sends the brief to the backend and renders a safe content preview. It does not execute model-generated HTML or JavaScript.
 - Added the official Google Gen AI Python SDK dependency.
@@ -11,7 +11,7 @@
 Set these on the **backend service**:
 - `GEMINI_API_KEY`: your Gemini API key (secret; never commit it).
 - `CORS_ORIGINS`: the deployed web app origin, plus `http://localhost:3000` if needed for local development.
-- `GEMINI_MODEL`: optional; defaults to `gemini-2.5-flash`.
+- `GEMINI_MODEL`: optional; defaults to `gemini-3.5-flash-lite`.
 
 ## Web variable
 Set `NEXT_PUBLIC_API_URL` on the web service to the public base URL of the FastAPI backend, without a trailing slash. The browser calls `/api/ai/generate` on that base URL.
