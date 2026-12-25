@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import {
-  Activity, ArrowUpRight, Bell, Check, ChevronDown, CircleHelp, Command,
+  Activity, ArrowUpRight, Bell, Check, ChevronDown, CircleHelp, Clock3, Command,
   Copy, Download, ExternalLink, FilePlus2, FolderKanban, Globe2, LayoutTemplate,
   LifeBuoy, Moon, MoreHorizontal, Plus, Search, Settings2, Sparkles, Sun,
   WandSparkles, Layers3, PanelLeftClose, Trash2, Pencil, Save, Monitor,
