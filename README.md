@@ -1,30 +1,17 @@
 # App World Sorix
 
-A no-code website builder foundation with AI-assisted generation and visual editing planned.
+An AI-assisted website builder with a responsive web dashboard, a companion mobile app, and a FastAPI backend.
 
-## Stack
-- Web: Next.js App Router, React, TypeScript, Tailwind CSS
-- Mobile: Expo + React Native
-- API: FastAPI
-- Database: PostgreSQL (Phase 1 foundation)
-- AI provider: Gemini (integration in a later phase)
+## Phase 1 foundation
+- Web dashboard: Next.js App Router, React, TypeScript and Tailwind CSS.
+- Mobile starter: Expo + React Native.
+- API: FastAPI with health and API-info endpoints.
+- Shared schemas: JSON document types for websites and pages.
+- PostgreSQL configuration baseline; persistent authentication and project storage are planned for a later phase.
 
-## Repository layout
-- `apps/web`: web dashboard
-- `apps/mobile`: Expo mobile app starter
-- `backend`: FastAPI service
-- `shared/schemas`: shared project schema notes
+## Run locally
 
-## Local development
-
-### Web
-```bash
-cd apps/web
-npm install
-npm run dev
-```
-
-### API
+### Backend
 ```bash
 cd backend
 python -m venv .venv
@@ -34,6 +21,13 @@ pip install -r requirements.txt
 uvicorn app.main:app --reload --port 8000
 ```
 
+### Web
+```bash
+cd apps/web
+npm install
+npm run dev
+```
+
 ### Mobile
 ```bash
 cd apps/mobile
@@ -41,4 +35,6 @@ npm install
 npx expo start
 ```
 
-Copy `.env.example` to the relevant app environment files and fill in secrets locally. Never commit API keys.
+Copy `.env.example` to a local `.env`. Never commit secrets. Add `GEMINI_API_KEY` only to the backend environment (for Railway, use service Variables); never expose it in browser or mobile bundles.
+
+See [Phase 1 scope](docs/PHASE-1.md).
