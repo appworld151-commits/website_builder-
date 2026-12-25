@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CheckCircle2, LoaderCircle, Monitor, RefreshCw, Smartphone, Sparkles, TriangleAlert } from "lucide-react";
 
 type Section = { type: "hero" | "features" | "about" | "contact" | "footer"; heading: string; body: string; button_text?: string | null };
@@ -44,9 +44,13 @@ async function requestSite(brief: Brief): Promise<Site> {
   return payload as Site;
 }
 
-export default function AiBuilder({ dark, panel, muted, field }: { dark: boolean; panel: string; muted: string; field: string }) {
+export default function AiBuilder({ dark, panel, muted, field, preferredLanguage }: { dark: boolean; panel: string; muted: string; field: string; preferredLanguage: string }) {
   const [prompt, setPrompt] = useState("");
-  const [language, setLanguage] = useState("English");
+  const [language, setLanguage] = useState(preferredLanguage);
+
+  useEffect(() => {
+    if (languages.some(item => item.name === preferredLanguage)) setLanguage(preferredLanguage);
+  }, [preferredLanguage]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [result, setResult] = useState<null | { site: Site; brief: Brief; version: number }>(null);
