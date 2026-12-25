@@ -1,6 +1,6 @@
 # App World Sorix
 
-An AI-assisted website builder with a responsive web dashboard, a companion mobile app, and a FastAPI backend.
+App World Sorix is an AI assistant for natural conversations, learning, writing, translation, summarization, and programming help. Chat history is stored locally in the browser. The existing website-building workspace remains available at `/studio/`.
 
 ## Phase 1 foundation
 - Web dashboard: Next.js App Router, React, TypeScript and Tailwind CSS.
@@ -39,6 +39,6 @@ Copy `.env.example` to a local `.env`. Never commit secrets. Add `GEMINI_API_KEY
 
 The backend reads `GEMINI_MODEL` when provided and defaults to `gemini-2.5-flash`. Configure `CORS_ORIGINS` for additional frontend origins and use `NEXT_PUBLIC_API_URL` only for the public backend URL.
 
-The AI API provides website generation at `POST /api/ai/generate` and text improvement at `POST /api/ai/improve`.
+The AI API provides conversational assistance at `POST /api/ai/chat` and retains website generation at `POST /api/ai/generate` and text improvement at `POST /api/ai/improve`. Chat context is supplied with each request; persistent server-side accounts and cross-device sync are not configured.
 
 See [Phase 1 scope](docs/PHASE-1.md).
