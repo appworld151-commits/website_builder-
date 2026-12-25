@@ -3,9 +3,14 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     app_name: str = "App World Sorix API"
     environment: str = "development"
-    cors_origins: str = "http://localhost:3000"
+    cors_origins: str = (
+        "http://localhost:3000,"
+        "https://appworld151-commits.github.io,"
+        "https://web-production-fd0595f2.up.railway.app,"
+        "https://websitebuilder-production-f80a9ce9.up.railway.app"
+    )
     gemini_api_key: str = ""
-    gemini_model: str = "gemini-3.5-flash-lite"
+    gemini_model: str = "gemini-2.5-flash"
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore", case_sensitive=False)
 

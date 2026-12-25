@@ -37,4 +37,8 @@ npx expo start
 
 Copy `.env.example` to a local `.env`. Never commit secrets. Add `GEMINI_API_KEY` only to the backend environment (for Railway, use service Variables); never expose it in browser or mobile bundles.
 
+The backend reads `GEMINI_MODEL` when provided and defaults to `gemini-2.5-flash`. Configure `CORS_ORIGINS` for additional frontend origins and use `NEXT_PUBLIC_API_URL` only for the public backend URL.
+
+The AI API provides website generation at `POST /api/ai/generate` and text improvement at `POST /api/ai/improve`.
+
 See [Phase 1 scope](docs/PHASE-1.md).
